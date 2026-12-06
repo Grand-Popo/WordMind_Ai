@@ -1,0 +1,48 @@
+{
+    "compilerOptions": {
+        /* 目标与模块 */
+        "target": "ES2023",
+        "lib": [
+            "ES2023"
+        ],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "moduleDetection": "force",
+        "types": [
+            "node"
+        ],
+        /* 严格模式：技术文档要求，禁止 any 绕过 */
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": false,
+        /* 互操作与输出 */
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        /* 路径别名 */
+        "paths": {
+            "@/*": [
+                "./src/*"
+            ]
+        },
+        /* 输出 */
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "sourceMap": true,
+        "declaration": false
+    },
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist"
+    ]
+}

@@ -1,0 +1,39 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+build/
+
+# 环境变量（密钥绝不进仓库）
+.env
+.env.local
+.env.*.local
+
+# 本地资料 / 测试文件（含公司内部文档，严禁提交）
+TestFiles/
+
+# 本地文档（含课程章节表述，暂不提交）
+docs/
+
+# 运行时数据（文档元数据等）
+server/data/
+data/
+
+# AI 工作记录（本地笔记）
+.workbuddy/
+
+# 日志
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db
