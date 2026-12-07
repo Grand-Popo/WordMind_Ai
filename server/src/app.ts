@@ -6,6 +6,7 @@ import healthRouter from '@/routes/health'
 import chatRouter from '@/routes/chat'
 import profileRouter from '@/routes/profile'
 import knowledgeRouter from '@/routes/knowledge'
+import agentRouter from '@/routes/agent'
 
 /**
  * 组装 Express 应用。
@@ -34,7 +35,8 @@ export function createApp(): Express {
     app.use('/api/v1/chat', chatRouter)
     app.use('/api/v1/profile', profileRouter)
     app.use('/api/v1/knowledge', knowledgeRouter)
-
+    app.use('/api/v1/agent', agentRouter)
+    
     app.use(middleware.notFoundHandler())
     app.use(middleware.errorHandler)
 

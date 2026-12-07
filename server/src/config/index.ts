@@ -34,6 +34,16 @@ export interface StorageConfig {
     dataDir: string
 }
 
+/** 联网搜索配置（Agent 的 web_search 工具用） */
+export interface SearchConfig {
+    /** Tavily API Key，缺省时 web_search 工具会明确提示不可用 */
+    apiKey: string
+    /** Tavily 接口地址 */
+    baseURL: string
+    /** 一次搜索返回的结果条数 */
+    maxResults: number
+}
+
 /** 应用级配置 */
 export interface AppConfig {
     port: number
@@ -54,6 +64,7 @@ export interface Config {
     embedding: EmbeddingConfig
     chroma: ChromaConfig
     storage: StorageConfig
+    search: SearchConfig
     cache: CacheConfig
 }
 
@@ -91,6 +102,11 @@ export const config: Config = {
     },
     storage: {
         dataDir: process.env.DATA_DIR ?? 'data',
+    },
+    search: {
+        apiKey: process.env.TAVILY_API_KEY ?? '',
+        baseURL: process.env.TAVILY_BASE_URL ?? 'https://api.tavily.com',
+        maxResults: Number(process.env.TAVILY_MAX_RESULTS) || 4,
     },
     cache: {
         ttl: Number(process.env.CACHE_TTL) || 1_800_000,

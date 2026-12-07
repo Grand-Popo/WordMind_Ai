@@ -10,8 +10,12 @@ export type StreamEventName =
     | 'source'
     | 'approval'
     | 'cache_hit'
+    | 'start'
+    | 'tool_call'
+    | 'tool_result'
     | 'done'
     | 'error'
+    | 'answer_reset'
 
 
 /** done 事件数据 */

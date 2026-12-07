@@ -3,6 +3,7 @@ import { createApp } from '@/app'
 import { config } from '@/config'
 import { validateConfig } from '@/config'
 import { loadDocuments } from '@/services/rag/registry'
+import { loadReports } from '@/services/agent/reports'
 import { logger } from '@/utils/logger'
 
 /**
@@ -22,6 +23,8 @@ async function bootstrap(): Promise<void> {
     // 文档元数据先读盘，再对外提供服务：
     // 否则启动瞬间的列表请求会拿到空结果，看起来像"数据丢了"。
     await loadDocuments()
+    // 报告索引同理：重启后列表不能空，否则用户以为生成的报告丢了
+    await loadReports()
 
     const app = createApp()
     const server = createServer(app)
