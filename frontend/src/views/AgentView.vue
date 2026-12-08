@@ -298,7 +298,6 @@ async function handleContentClick(event: MouseEvent): Promise<void> {
 }
 
 .agent-empty__desc {
-    max-width: 420px;
     margin: 0;
     font-size: 13px;
     line-height: 1.7;
