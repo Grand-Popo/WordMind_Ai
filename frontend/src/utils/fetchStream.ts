@@ -16,7 +16,10 @@ export type StreamEventName =
     | 'done'
     | 'error'
     | 'answer_reset'
-
+    | 'node_start'
+    | 'node_done'
+    | 'paused'
+    | 'completed'
 
 /** done 事件数据 */
 export interface StreamDoneData {
