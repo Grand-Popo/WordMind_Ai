@@ -16,6 +16,7 @@ import { composeSystemPrompt, getProfile } from '@/services/chat/profile'
 import { extractProfileInBackground } from '@/services/chat/profileExtractor'
 import { ValidationError } from '@/utils/errors'
 import { logger } from '@/utils/logger'
+import { recordApiCall } from '@/services/monitor/store'
 
 const router = Router()
 
@@ -91,6 +92,7 @@ router.post('/stream', async (req, res) => {
     res.flushHeaders()
 
     const requestId = String(res.locals['requestId'] ?? '')
+    const startedAt = Date.now()
 
     // 客户端断连标记
     //
@@ -140,6 +142,15 @@ router.post('/stream', async (req, res) => {
             appendMessage(sessionId, 'assistant', cached.content)
             sendSse(res, 'done', { fromCache: true, inputTokens: 0, outputTokens: 0 })
             res.end()
+
+            // 缓存命中不产生费用，但要计入调用数与命中率
+            recordApiCall({
+                feature: 'chat',
+                inputTokens: 0,
+                outputTokens: 0,
+                latencyMs: Date.now() - startedAt,
+                fromCache: true,
+            })
             // 缓存命中也要触发画像提取，否则纯缓存会话永远攒不出画像
             void extractProfileInBackground(effectiveUserId, sessionId)
             return
@@ -193,6 +204,15 @@ router.post('/stream', async (req, res) => {
             outputTokens,
         })
         res.end()
+
+        // 用量看板埋点
+        recordApiCall({
+            feature: 'chat',
+            inputTokens,
+            outputTokens,
+            latencyMs: Date.now() - startedAt,
+            fromCache: false,
+        })
 
         // 9. 异步提取用户画像
         //

@@ -9,6 +9,8 @@ import knowledgeRouter from '@/routes/knowledge'
 import agentRouter from '@/routes/agent'
 import workflowRouter from '@/routes/workflow'
 import erpRouter from '@/routes/erp'
+import promptRouter from '@/routes/prompt'
+import monitorRouter from '@/routes/monitor'
 
 /**
  * 组装 Express 应用。
@@ -40,7 +42,9 @@ export function createApp(): Express {
     app.use('/api/v1/agent', agentRouter)
     app.use('/api/v1/workflow', workflowRouter)
     app.use('/api/v1/erp', erpRouter)
-
+    app.use('/api/v1/prompt', promptRouter)
+    app.use('/api/v1/monitor', monitorRouter)
+    
     app.use(middleware.notFoundHandler())
     app.use(middleware.errorHandler)
 

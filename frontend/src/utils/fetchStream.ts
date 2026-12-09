@@ -31,6 +31,8 @@ export interface StreamDoneData {
     fromCache?: boolean
     inputTokens?: number
     outputTokens?: number
+    /** Prompt 调试用来显示本次响应耗时 */
+    latencyMs?: number
 }
 
 /** error 事件数据 */

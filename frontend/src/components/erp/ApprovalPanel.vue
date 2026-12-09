@@ -4,7 +4,6 @@ import type {
     ApprovalMessage,
     ApprovalStep,
     MessageType,
-    StepStatus,
 } from '@/stores/erp'
 
 /**

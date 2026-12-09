@@ -13,8 +13,10 @@ import { config } from '@/config'
 export type ChatModel = ChatOpenAI
 
 /** 创建对话模型 */
-export function createChatModel(options: { temperature?: number } = {}): ChatModel {
-    const { temperature = 0.7 } = options
+export function createChatModel(
+    options: { temperature?: number; maxTokens?: number } = {},
+): ChatModel {
+    const { temperature = 0.7, maxTokens } = options
 
     return new ChatOpenAI({
         model: config.ai.primaryModel,
@@ -24,6 +26,8 @@ export function createChatModel(options: { temperature?: number } = {}): ChatMod
             baseURL: config.ai.baseURL,
         },
         temperature,
+        // maxTokens 只在 Prompt 调试里由用户指定，其它模块不传
+        ...(maxTokens !== undefined ? { maxTokens } : {}),
         maxRetries: 2,
         timeout: 60_000,
     })
